@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" fill="none">
+  <rect width="600" height="680" rx="28" fill="#F3EFE6"/>
+  <rect x="24" y="24" width="552" height="632" rx="22" fill="#FAF8F3" stroke="#E3E0D6" stroke-width="2"/>
+  <circle cx="300" cy="245" r="115" fill="#E9EFE9"/>
+  <!-- Minimal Professional Doctor Silhouette -->
+  <circle cx="300" cy="215" r="56" fill="#5F7A61" fill-opacity="0.85"/>
+  <path d="M180 460c0-66 54-120 120-120s120 54 120 120v45H180v-45z" fill="#5F7A61" fill-opacity="0.85"/>
+  <path d="M262 345l38 55 38-55" stroke="#FAF8F3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="95" y="545" width="410" height="48" rx="24" fill="#FFFFFF" stroke="#E3E0D6" stroke-width="1.5"/>
+  <text x="300" y="574" text-anchor="middle" fill="#4C644E" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Doctor Photo Placeholder — Replace Anytime</text>
+</svg>

@@ -1,0 +1,104 @@
+# Bloom Dental Multi-Speciality Clinic — Project Status
+
+**Last Updated:** 2026-12-09  
+**Current Stage:** Stage 5 — Code, Security, SEO & Build QA Complete (Awaiting Live Browser Check Decision / Stage 6 Approval)  
+**Tech Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4 (GitHub + Vercel Free Tier)
+
+---
+
+## Stage Roadmap
+
+- [x] **Stage 1a:** Research clinic online and inspect the Google Maps listing
+- [ ] **Stage 1b:** Confirm missing / unverified clinic details with owner *(Optional anytime before launch)*
+- [x] **Stage 2:** Finalize website structure, design system, and SEO plan
+- [x] **Stage 3:** Build homepage and centralized `src/data/` architecture
+- [x] **Stage 4:** Build remaining 5 dedicated pages (`/about`, `/services`, `/gallery`, `/reviews`, `/contact`)
+- [x] **Stage 5a:** Complete code, security, SEO, accessibility, TypeScript & production build QA + bug fixes
+- [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; awaiting user instruction to test manually or retry with `inherit`)*
+- [ ] **Stage 6:** Push to GitHub, deploy to Vercel (free tier), and connect custom domain later
+
+---
+
+## Verified Details (Provided by Clinic Owner)
+
+- **Clinic Name:** Bloom Dental Multi-Speciality Clinic
+- **Lead Doctor:** Dr. Mudit Sekhani (BDS, RUHS Jaipur)
+- **Address:** Bhagat Singh Sarani, Punjabi Para, Siliguri, West Bengal
+- **Phone Numbers:** `+91 6291161658` / `+91 9242206665`
+- **Email:** `bloomdental12@gmail.com`
+- **Languages Spoken:** English, Hindi, Bengali
+- **Google Maps Short Link:** `https://share.google/jONA9NMOI3ugnQP3J`
+
+---
+
+## Findings from Google Maps & Web Research *(Verify Before Publishing)*
+
+- **Google Maps Rating:** 4.9 / 5 from 350 reviews (as observed on 2026-12-08)
+- **Extended Address & Landmark (Google Maps):** Bhagat Singh Sarani, near Nava Jyoti Sangha, Ward 13, Punjabi Para, Siliguri, West Bengal 734001
+- **Google Maps Coordinates & Plus Code:** `26.7235071, 88.4306774` (`PCFJ+C7 Siliguri, West Bengal`)
+- **Timings Listed on Google Maps:**
+  - Monday – Saturday: 10:30 AM – 9:00 PM
+  - Sunday: 10:30 AM – 2:00 PM
+- **Services Listed on Google Business Profile / Directories:**
+  - Root Canal Treatment (RCT) *(₹3,500 listed on Google Profile)*
+  - Dental Implants *(₹25,000 listed on Google Profile)*
+  - Braces & Aligners *(₹30,000 listed on Google Profile)*
+  - Teeth Cleaning / Ultrasonic Scaling & Whitening *(₹1,000 listed on Google Profile)*
+  - Smile Designing / Cosmetic Dentistry
+  - Crowns, Bridges & Dentures *(listed in directories)*
+  - Pediatric Dentistry *(listed in directories)*
+  - Tooth Extractions & Minor Dental Surgeries *(listed in directories)*
+- **Accessibility & Amenities (Google Maps):** Wheelchair-accessible seating and toilet; LGBTQ+ friendly
+- **Other Mentions Found in Reviews/Profiles:**
+  - Google reviews mention **Dr. Priyanka** alongside **Dr. Mudit Sekhani**
+  - Google reviews mention **free dental check-up camps**
+  - Existing website listed on Maps: `bloom-dental.grexa.site`
+  - Social profiles linked on Google Profile: Facebook, Instagram, YouTube
+
+---
+
+## Pending Questions / Missing Information
+
+1. Confirm exact **clinic timings** before publishing hours on the website.
+2. Confirm whether to include extended landmark/PIN (`near Nava Jyoti Sangha, Ward 13, 734001`) or keep `Bhagat Singh Sarani, Punjabi Para, Siliguri, West Bengal`.
+3. Confirm **Dr. Mudit Sekhani's** additional bio details (optional: years of experience, registration number, or short care philosophy).
+4. Confirm whether any **other doctors/specialists** should be listed.
+5. Confirm the exact **list of Dental Services** to publish (no unverified service claims or prices will be published).
+6. Confirm the **primary WhatsApp number** (`+91 6291161658` vs `+91 9242206665`) — configurable in `src/data/clinic.ts`.
+7. Share **social media URLs** (Instagram, Facebook, YouTube) if desired.
+8. Share **real clinic photos & logo** when ready (temporary placeholders will be used initially).
+9. Confirm **genuine Google reviews** to display (or keep the Reviews page optional / linked to Google Maps).
+
+---
+
+## Decisions Log
+
+- **2026-12-08 (Stage 1):** Project initialized. Google Maps listing inspected and online directories checked.
+- **2026-12-08 (Stage 2 Revisions):**
+  1. Exclude all unverified ratings, review counts, timings, prices, and service claims from the website.
+  2. Keep the 6-page structure (`Home`, `About`, `Services`, `Gallery`, `Reviews`, `Contact`), making the `Reviews` page optional/config-driven if genuine approved review content is not yet provided.
+  3. Keep the appointment enquiry form minimal (**Name**, **Phone Number**, **Preferred Time**) and send enquiries directly through **WhatsApp**.
+  4. Make the **WhatsApp number** centrally configurable (`src/data/clinic.ts`) for easy confirmation/updates later.
+  5. Keep all clinic details, services, reviews, and images centralized in `src/data/` for simple maintenance.
+  6. Avoid unnecessary dependencies, paid APIs, databases, and complex features.
+  7. Use temporary image placeholders until real clinic photos are provided.
+  8. Prioritize speed, accessibility, mobile-first layout, and local Siliguri SEO.
+- **2026-12-08 (Stage 3a — Homepage Built & Verified):**
+  - Scaffolded Next.js App Router + TypeScript + Tailwind CSS v4 with zero unnecessary dependencies.
+  - Created centralized data files (`src/data/clinic.ts`, `src/data/images.ts`, `src/data/services.ts`, `src/data/reviews.ts`) and 5 Sage/Ivory SVG placeholders in `public/images/placeholders/`.
+  - Built the homepage with Header, Hero, Clinic Highlights, Dental Services Overview, About Dr. Mudit Sekhani, Gallery Preview, Google Reviews Fallback Card, 3-field WhatsApp Appointment Form + Google Maps Embed, Footer, Floating WhatsApp button, and Mobile Sticky Action Bar.
+  - Verified `npm run typecheck`, `npm run build`, and desktop (`1280x800`) + mobile (`390x844`) layouts in browser with zero console errors or horizontal overflow.
+- **2026-12-09 (Stage 4 — All Five Dedicated Pages Built & Compiled):**
+  - Updated `NAV_LINKS`, `Header.tsx`, `Footer.tsx`, and `sitemap.ts` to wire Next.js App Router links (`/`, `/about`, `/services`, `/gallery`, `/reviews`, `/contact`) with active-page highlighting.
+  - Created reusable `PageBanner.tsx`, `GalleryFilterGrid.tsx`, and 3 additional temporary Sage/Ivory SVG placeholders (`gallery-chair.svg`, `gallery-diagnostics.svg`, `gallery-exterior.svg`).
+  - Built `/about`, `/services`, `/gallery`, `/reviews`, and `/contact`, each with unique SEO metadata, verified-only clinic details, phone/WhatsApp links, and Google Maps directions.
+  - Verified `npm run typecheck` (`tsc --noEmit`) and `npm run build` (`next build`) passed with exit code 0, generating static routes for all 6 pages plus `/robots.txt` and `/sitemap.xml`.
+  - Note: Automated browser subagent testing of the 5 new pages could not run due to a `flash` model quota error (`RESOURCE_EXHAUSTED 429`).
+- **2026-12-09 (Stage 5 — QA Audit & Bug Fixes):**
+  - Audited all files in `src/` for unverified claims (`4.9`, `350`, `10:30`, `₹`, `Priyanka`, `grexa`) and exposed secrets (`0` matches found).
+  - Fixed 4 issues:
+    1. Added `src/app/icon.svg` so browser icon requests do not 404.
+    2. Added direct clickable `"Open WhatsApp Message ->"` fallback link in `AppointmentForm.tsx` after submit in case a mobile browser blocks `window.open`.
+    3. Improved `Header.tsx` tablet (`768px`) layout (hid `Languages:` divider until `lg:` and hid duplicate drawer CTAs at `md:`) + added `Escape` key handler to close mobile menu.
+    4. Added `alternates.canonical` metadata on all 6 pages and `loading="lazy"` + `decoding="async"` on below-the-fold images.
+  - Re-ran `npm run typecheck` and `npm run build` after all edits: `0` errors, `11/11` static routes built cleanly.
