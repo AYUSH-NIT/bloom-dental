@@ -1,7 +1,7 @@
 # Bloom Dental Multi-Speciality Clinic — Project Status
 
 **Last Updated:** 2026-12-09  
-**Current Stage:** Stage 6 — GitHub Backup Completed; Netlify Configuration Prepared (Awaiting Deployment Approval)  
+**Current Stage:** Stage 6 — Netlify Blank Screen Root Cause Identified & Local Fixes Ready (Awaiting Redeploy Approval)  
 **Tech Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4 (GitHub + Netlify Free Starter Plan)
 
 ---
@@ -15,18 +15,17 @@
 - [x] **Stage 4:** Build remaining 5 dedicated pages (`/about`, `/services`, `/gallery`, `/reviews`, `/contact`)
 - [x] **Stage 5a:** Complete code, security, SEO, accessibility, TypeScript & production build QA + bug fixes
 - [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; ready to verify on live URL after deploy)*
-- [x] **Stage 6a:** Push `main` branch to GitHub and verify remote repository backup
-- [x] **Stage 6b:** Prepare Netlify deployment configuration (`netlify.toml`)
-- [ ] **Stage 6c:** Push `netlify.toml` to GitHub, deploy to Netlify (Free Starter plan), verify live URL, and connect custom domain later
+- [x] **Stage 6a:** Push `main` branch and `netlify.toml` (`7a68354`) to GitHub (`AYUSH-NIT/bloom-dental`)
+- [x] **Stage 6b:** Investigate `bloom-dental-website.netlify.app` blank page, update `siteUrl` & `.gitignore`, verify production build
+- [ ] **Stage 6c:** Push local fixes, reconnect Netlify to `AYUSH-NIT/bloom-dental` (`main`), set Project Visibility to Public when ready, and verify live URL
 
 ---
 
 ## Deployment Links
 
-- **GitHub Repository:** `https://github.com/AYUSH-NIT/bloom-dental.git` *(Backup completed on `main` — verified remote `HEAD` at `e8698bd`)*
-- **Live Hosting Target:** Netlify (Free Starter Plan — configuration prepared in `netlify.toml`, not deployed yet)
-- **Live Website URL:** *(Pending Netlify deployment)*
-- **Deployment Status:** GitHub backup verified; Netlify config ready; awaiting owner approval before pushing config & deploying.
+- **GitHub Repository (Correct Project):** `https://github.com/AYUSH-NIT/bloom-dental.git` *(Pushed `7a68354` on `main`; local SEO/gitignore fix ready to push)*
+- **Live Hosting Target:** Netlify (`bloom-dental-website` — `https://bloom-dental-website.netlify.app/`)
+- **Deployment Status:** Investigated blank screen on `bloom-dental-website.netlify.app` — currently linked to wrong GitHub repo/branch (`AYUSH-NIT/Bloom-Dental-website`, `master`) and gated by Private visibility (`HTTP 401`). Ready to reconnect & redeploy on your confirmation.
 
 ---
 
@@ -120,4 +119,12 @@
 - **2026-12-09 (Stage 6 — GitHub Backup Verified & Netlify Config Prepared):**
   - Verified remote repository `https://github.com/AYUSH-NIT/bloom-dental.git` via `git ls-remote origin` (`HEAD` and `refs/heads/main` both match `e8698bd`).
   - Prepared `netlify.toml` for Next.js 16 (`command = "npm run build"`, `publish = ".next"`, `NODE_VERSION = "22"`).
-  - Updated `PROJECT_STATUS.md` to mark GitHub backup completed and document Netlify deployment steps (no deployment run yet).
+  - Updated `PROJECT_STATUS.md` and pushed commit `7a68354` to `origin/main`.
+- **2026-12-09 (Stage 6 — Investigated `bloom-dental-website.netlify.app` Blank Screen):**
+  - **Root Causes Found:**
+    1. Netlify project `bloom-dental-website` (`cb32b0c4-707a-4c7e-9e97-821591bfe32b`) was imported from the wrong GitHub repository/branch (`AYUSH-NIT/Bloom-Dental-website`, `master`, commit `a19a8c0...`) instead of `AYUSH-NIT/bloom-dental` (`main`), resulting in `framework: "unknown"`, `plugin_state: "none"`, and `0` Next.js functions.
+    2. Project Visibility is set to **Private** (`requiresSSOTeamLogin: true`), returning `HTTP 401 Unauthorized` with a `Login Redirect` (`edge-access`) page instead of serving the site.
+  - **Local Fixes Applied:**
+    - Updated `CLINIC.seo.siteUrl` in `src/data/clinic.ts` to `https://bloom-dental-website.netlify.app` (for accurate `sitemap.xml`, `robots.txt`, canonicals, and JSON-LD).
+    - Added `.netlify` to `.gitignore`.
+    - Verified `npm run typecheck` and `npm run build` pass locally with zero errors.

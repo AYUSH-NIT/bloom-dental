@@ -63,7 +63,7 @@ export const CLINIC = {
     schedule: [] as Array<{ days: string; hours: string }>,
   },
   seo: {
-    siteUrl: "https://bloom-dental-siliguri.vercel.app",
+    siteUrl: "https://bloom-dental-website.netlify.app",
     title: "Bloom Dental Multi-Speciality Clinic | Dentist in Punjabi Para, Siliguri",
     description:
       "Bloom Dental Multi-Speciality Clinic in Bhagat Singh Sarani, Punjabi Para, Siliguri. Consult with Dr. Mudit Sekhani (BDS, RUHS Jaipur) in English, Hindi, or Bengali. Call or book via WhatsApp.",
