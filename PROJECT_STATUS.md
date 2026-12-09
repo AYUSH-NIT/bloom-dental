@@ -1,7 +1,7 @@
 # Bloom Dental Multi-Speciality Clinic — Project Status
 
 **Last Updated:** 2026-12-09  
-**Current Stage:** Stage 5 — Code, Security, SEO & Build QA Complete (Awaiting Live Browser Check Decision / Stage 6 Approval)  
+**Current Stage:** Stage 6 (In Progress) — Local Git Ready; Awaiting GitHub & Vercel Account Step  
 **Tech Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4 (GitHub + Vercel Free Tier)
 
 ---
@@ -15,7 +15,16 @@
 - [x] **Stage 4:** Build remaining 5 dedicated pages (`/about`, `/services`, `/gallery`, `/reviews`, `/contact`)
 - [x] **Stage 5a:** Complete code, security, SEO, accessibility, TypeScript & production build QA + bug fixes
 - [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; awaiting user instruction to test manually or retry with `inherit`)*
-- [ ] **Stage 6:** Push to GitHub, deploy to Vercel (free tier), and connect custom domain later
+- [ ] **Stage 6a:** Prepare local Git repository & `.gitignore` (`Done`) and push to GitHub (`bloom-dental-clinic`) *(Waiting on user GitHub repo/auth)*
+- [ ] **Stage 6b:** Connect GitHub repo to Vercel (free Hobby plan), deploy, verify live URL, and connect custom domain later
+
+---
+
+## Deployment Links
+
+- **GitHub Repository:** *(Pending creation & push)*
+- **Live Vercel URL:** *(Pending Vercel deployment)*
+- **Deployment Status:** Local Git repository initialized cleanly on branch `main`; ready to push to GitHub.
 
 ---
 
@@ -102,3 +111,7 @@
     3. Improved `Header.tsx` tablet (`768px`) layout (hid `Languages:` divider until `lg:` and hid duplicate drawer CTAs at `md:`) + added `Escape` key handler to close mobile menu.
     4. Added `alternates.canonical` metadata on all 6 pages and `loading="lazy"` + `decoding="async"` on below-the-fold images.
   - Re-ran `npm run typecheck` and `npm run build` after all edits: `0` errors, `11/11` static routes built cleanly.
+- **2026-12-09 (Stage 6 — Local Git Setup):**
+  - Updated `.gitignore` to exclude `.vercel`, `/node_modules`, `/.next/`, `.env*`, and `*.tsbuildinfo`.
+  - Initialized Git repository on `main` (`git init -b main`) and created initial commit (`49` files, zero secrets or build artifacts).
+  - Checked system tools: `git` (`2.53.0`) is installed (`user.name`: `AYUSH-NIT`); `gh` and `vercel` CLIs are not installed. Waiting for owner approval/choice on GitHub repo creation and Vercel connection.
