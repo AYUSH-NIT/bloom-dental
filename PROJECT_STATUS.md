@@ -1,8 +1,8 @@
 # Bloom Dental Multi-Speciality Clinic — Project Status
 
 **Last Updated:** 2026-12-09  
-**Current Stage:** Stage 6 (In Progress) — Local Git Ready; Awaiting GitHub & Vercel Account Step  
-**Tech Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4 (GitHub + Vercel Free Tier)
+**Current Stage:** Stage 6 — GitHub Backup Completed; Netlify Configuration Prepared (Awaiting Deployment Approval)  
+**Tech Stack:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4 (GitHub + Netlify Free Starter Plan)
 
 ---
 
@@ -14,17 +14,19 @@
 - [x] **Stage 3:** Build homepage and centralized `src/data/` architecture
 - [x] **Stage 4:** Build remaining 5 dedicated pages (`/about`, `/services`, `/gallery`, `/reviews`, `/contact`)
 - [x] **Stage 5a:** Complete code, security, SEO, accessibility, TypeScript & production build QA + bug fixes
-- [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; awaiting user instruction to test manually or retry with `inherit`)*
-- [ ] **Stage 6a:** Prepare local Git repository & `.gitignore` (`Done`) and push to GitHub (`bloom-dental-clinic`) *(Waiting on user GitHub repo/auth)*
-- [ ] **Stage 6b:** Connect GitHub repo to Vercel (free Hobby plan), deploy, verify live URL, and connect custom domain later
+- [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; ready to verify on live URL after deploy)*
+- [x] **Stage 6a:** Push `main` branch to GitHub and verify remote repository backup
+- [x] **Stage 6b:** Prepare Netlify deployment configuration (`netlify.toml`)
+- [ ] **Stage 6c:** Push `netlify.toml` to GitHub, deploy to Netlify (Free Starter plan), verify live URL, and connect custom domain later
 
 ---
 
 ## Deployment Links
 
-- **GitHub Repository:** *(Pending creation & push)*
-- **Live Vercel URL:** *(Pending Vercel deployment)*
-- **Deployment Status:** Local Git repository initialized cleanly on branch `main`; ready to push to GitHub.
+- **GitHub Repository:** `https://github.com/AYUSH-NIT/bloom-dental.git` *(Backup completed on `main` — verified remote `HEAD` at `e8698bd`)*
+- **Live Hosting Target:** Netlify (Free Starter Plan — configuration prepared in `netlify.toml`, not deployed yet)
+- **Live Website URL:** *(Pending Netlify deployment)*
+- **Deployment Status:** GitHub backup verified; Netlify config ready; awaiting owner approval before pushing config & deploying.
 
 ---
 
@@ -115,3 +117,7 @@
   - Updated `.gitignore` to exclude `.vercel`, `/node_modules`, `/.next/`, `.env*`, and `*.tsbuildinfo`.
   - Initialized Git repository on `main` (`git init -b main`) and created initial commit (`49` files, zero secrets or build artifacts).
   - Checked system tools: `git` (`2.53.0`) is installed (`user.name`: `AYUSH-NIT`); `gh` and `vercel` CLIs are not installed. Waiting for owner approval/choice on GitHub repo creation and Vercel connection.
+- **2026-12-09 (Stage 6 — GitHub Backup Verified & Netlify Config Prepared):**
+  - Verified remote repository `https://github.com/AYUSH-NIT/bloom-dental.git` via `git ls-remote origin` (`HEAD` and `refs/heads/main` both match `e8698bd`).
+  - Prepared `netlify.toml` for Next.js 16 (`command = "npm run build"`, `publish = ".next"`, `NODE_VERSION = "22"`).
+  - Updated `PROJECT_STATUS.md` to mark GitHub backup completed and document Netlify deployment steps (no deployment run yet).
