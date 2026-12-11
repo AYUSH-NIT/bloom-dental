@@ -14,10 +14,10 @@
 - [x] **Stage 3:** Build homepage and centralized `src/data/` architecture
 - [x] **Stage 4:** Build remaining 5 dedicated pages (`/about`, `/services`, `/gallery`, `/reviews`, `/contact`)
 - [x] **Stage 5a:** Complete code, security, SEO, accessibility, TypeScript & production build QA + bug fixes
-- [ ] **Stage 5b:** Live browser QA across `/about`, `/services`, `/gallery`, `/reviews`, `/contact` at `390px`, `768px`, `1280px+` *(Blocked by `flash` browser quota; ready to verify on live URL after deploy)*
+- [ ] **Stage 5b:** Live interactive browser QA across all 6 pages at `390px`, `768px`, `1280px+` *(Blocked on `flash` browser subagent due to `RESOURCE_EXHAUSTED 429`; awaiting user choice on retrying with another model or verifying in local browser)*
 - [x] **Stage 6a:** Push `main` branch and `netlify.toml` (`7a68354`) to GitHub (`AYUSH-NIT/bloom-dental`)
 - [x] **Stage 6b:** Investigate `bloom-dental-website.netlify.app` blank page, update `siteUrl` & `.gitignore`, verify production build
-- [ ] **Stage 6c:** Push local fixes, reconnect Netlify to `AYUSH-NIT/bloom-dental` (`main`), set Project Visibility to Public when ready, and verify live URL
+- [ ] **Stage 6c (Pending Separate Investigation):** Resolve `bloom-dental-website.netlify.app` blank-screen issue (reconnect Netlify to `AYUSH-NIT/bloom-dental` `main`, set Project Visibility to Public) and verify live URL when approved
 
 ---
 
@@ -128,3 +128,10 @@
     - Updated `CLINIC.seo.siteUrl` in `src/data/clinic.ts` to `https://bloom-dental-website.netlify.app` (for accurate `sitemap.xml`, `robots.txt`, canonicals, and JSON-LD).
     - Added `.netlify` to `.gitignore`.
     - Verified `npm run typecheck` and `npm run build` pass locally with zero errors.
+- **2026-12-09 (Manual QA Pass — Code, Content & Production Build):**
+  - Audited all 32 files in `src/` across all 6 routes (`/`, `/about`, `/services`, `/gallery`, `/reviews`, `/contact`).
+  - Confirmed zero unverified clinic claims, ratings, review counts, timings, prices, or fake reviews (`Select-String` across `src/` returned 0 matches).
+  - Verified route links (`Header.tsx`, `Footer.tsx`, homepage section CTAs), phone links (`tel:+916291161658`, `tel:+919242206665`), configurable WhatsApp links (`buildWhatsAppUrl`), Google Maps embed & directions (`https://share.google/jONA9NMOI3ugnQP3J`), 3-field `AppointmentForm.tsx` validation + WhatsApp fallback link, and `GalleryFilterGrid.tsx` category filters.
+  - Re-ran `npm run typecheck` (`tsc --noEmit`) and `npm run build` (`next build`): passed with exit code `0`, building `11/11` static routes (`/`, `/_not-found`, `/about`, `/contact`, `/gallery`, `/icon.svg`, `/reviews`, `/robots.txt`, `/services`, `/sitemap.xml`).
+  - Local dev server confirmed running on `http://localhost:3000` (`GET / 200`).
+  - Automated browser QA across the 5 subpages remains blocked on `flash` (`RESOURCE_EXHAUSTED 429`); existing Netlify blank-screen issue remains on the pending list for separate investigation. No changes committed, pushed, or deployed.
